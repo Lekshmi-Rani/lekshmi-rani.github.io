@@ -1,26 +1,17 @@
 # Dependencies
-markdown:         redcarpet
-highlighter:      pygments
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
 
-# Permalinks
-permalink:        pretty
-relative_permalinks: true
-
-# Setup
-title:            Hyde
-tagline:          'A Jekyll theme'
-description:      'A brazen two-column <a href="http://jekyllrb.com" target="_blank">Jekyll</a> theme that pairs a prominent sidebar with uncomplicated content. Made by <a href="https://twitter.com/mdo" target="_blank">@mdo</a>.'
-url:              http://hyde.getpoole.com
-baseurl:          /
+title:       Lekshmi Murali Rani
+tagline:     'Doctoral student, Chalmers University of Technology'
+description: 'Doctoral student <br> Interaction Design and Software Engineering <br> Chalmers University of Technology, Sweden.'
+url:         ""
+baseurl:     ""
 
 author:
-  name:           'Mark Otto'
-  url:            https://twitter.com/mdo
+  name: 'Lekshmi'
 
-paginate:         5
-
-# Custom vars
-version:          2.1.0
-
-github:
-  repo:           https://github.com/poole/hyde
+social:
+  linkedin: https://www.linkedin.com/in/lekshmimr/
+  scholar: https://scholar.google.com/citations?user=c8y2U2cAAAAJ&hl=en

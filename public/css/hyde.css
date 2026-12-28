@@ -1,14 +1,4 @@
 /*
- *  __                  __
- * /\ \                /\ \
- * \ \ \___   __  __   \_\ \     __
- *  \ \  _ `\/\ \/\ \  /'_` \  /'__`\
- *   \ \ \ \ \ \ \_\ \/\ \_\ \/\  __/
- *    \ \_\ \_\/`____ \ \___,_\ \____\
- *     \/_/\/_/`/___/> \/__,_ /\/____/
- *                /\___/
- *                \/__/
- *
  * Designed, built, and released under MIT license by @mdo. Learn more at
  * https://github.com/poole/hyde.
  */
@@ -67,6 +57,28 @@ html {
     bottom: 0;
     width: 18rem;
     text-align: left;
+  }
+
+  html { scroll-padding-top: 4rem; }
+
+  .sidebar .sidebar-nav {
+    position: fixed;
+    top: 0;
+    left: 18rem;
+    right: 0;
+    margin: 0;
+    padding: 0 1rem;              /* was 0 2rem */
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    text-align: right;
+    z-index: 10;
+  }
+  .sidebar .sidebar-nav .sidebar-nav-item {
+    display: inline-block;
+    padding: .75rem .6rem;        /* was .75rem 1rem */
+    font-size: .85rem;            /* new */
+    line-height: 1.5;
+    color: #222;
   }
 }
 
@@ -247,4 +259,173 @@ a.sidebar-nav-item:focus {
 .theme-base-0f .content a,
 .theme-base-0f .related-posts li a:hover {
   color: #8f5536;
+}
+
+
+  @media (min-width: 48em) {
+  html { scroll-padding-top: 4rem; }
+
+  /* Name/intro sits at the top of the sidebar instead of the bottom */
+  .sidebar-sticky {
+    top: 2rem;
+    bottom: auto;
+  }
+
+  /* Page links leave the sidebar and become a bar across the top */
+  .sidebar .sidebar-nav {
+    position: fixed;
+    top: 0;
+    left: 18rem;
+    right: 0;
+    margin: 0;
+    padding: 0 1rem;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    text-align: right;
+    z-index: 10;
+  }
+  .sidebar .sidebar-nav .sidebar-nav-item {
+    display: inline-block;
+    padding: .75rem .6rem;
+    font-size: .85rem;
+    line-height: 1.5;
+    color: #222;
+  }
+  .sidebar .sidebar-nav .sidebar-nav-item.active {
+    background: #222;
+    color: #fff;
+    font-weight: normal;
+    text-decoration: none;
+  }
+}
+
+/* Social icons */
+.sidebar-social {
+  margin: 1rem 0 1.5rem;
+}
+.sidebar-social a {
+  display: inline-block;
+  font-size: 1.75rem;
+  margin-right: 1rem;
+  color: #fff;
+}
+.sidebar-social a:hover {
+  opacity: .7;
+}
+
+/* Wider sidebar (sidebar width, content margin and top menu move together) */
+@media (min-width: 48em) {
+  .sidebar { width: 22rem; }
+  .content { margin-left: 24rem; }
+  .sidebar .sidebar-nav { left: 22rem; }
+}
+@media (min-width: 64em) {
+  .content { margin-left: 26rem; }
+}
+
+
+/* Pin the copyright line to the bottom of the sidebar */
+@media (min-width: 48em) {
+  .sidebar .sidebar-sticky {
+    position: absolute !important;
+    top: 2rem !important;
+    bottom: 1.5rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .sidebar .sidebar-sticky > p:last-child {
+    margin-top: auto !important;
+    margin-bottom: 0;
+  }
+}
+
+/* Icons + copyright both pinned to the bottom */
+@media (min-width: 48em) {
+  .sidebar .sidebar-sticky > .sidebar-social {
+    margin-top: auto !important;
+  }
+  .sidebar .sidebar-sticky > p:last-child {
+    margin-top: 0 !important;
+  }
+}
+
+/* Center everything in the sidebar */
+.sidebar .sidebar-sticky {
+  text-align: center;
+}
+.sidebar .sidebar-photo {
+  margin-left: auto;
+  margin-right: auto;
+}
+.sidebar .sidebar-social a {
+  margin: 0 .5rem;
+}
+
+/* Center the top menu */
+@media (min-width: 48em) {
+  .sidebar .sidebar-nav {
+    text-align: center;
+  }
+}
+
+/* Bigger top menu */
+@media (min-width: 48em) {
+  .sidebar .sidebar-nav .sidebar-nav-item {
+    font-size: 1.05rem;
+    padding: 1rem 1.6rem;
+  }
+}
+
+/* Poppins everywhere */
+body,
+h1, h2, h3, h4, h5, h6,
+.sidebar-about h1,
+.lead,
+.message,
+.sidebar-nav-item,
+.pagination-item {
+  font-family: "Poppins", "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+.sidebar-about h1 {
+  font-weight: 600;
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+/* Left-aligned content + right-hand bar */
+:root {
+  --sidebar-w: 22rem;
+  --bar-w: 3rem;
+}
+@media (min-width: 48em) {
+  body {
+    padding-left: var(--sidebar-w);
+    padding-right: var(--bar-w);
+  }
+  .content {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: 70rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+  .sidebar .sidebar-nav {
+    right: var(--bar-w);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--bar-w);
+    background: #202020;
+    z-index: 20;
+  }
+}
+
+/* Smaller designation text in the sidebar */
+.sidebar-about .lead {
+  font-size: .9rem;
+  line-height: 1.5;
 }
